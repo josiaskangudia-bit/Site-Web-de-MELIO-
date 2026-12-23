@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Melio — L'Intelligence Artificielle Nouvelle Génération</title>
+    <style>
+        /* Variables et Reset */
+        :root {
+            --bg-dark: #0a0b10;
+            --bg-card: #141724;
+            --primary: #6366f1;
+            --secondary: #a855f7;
+            --accent: #38bdf8;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.2rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(10, 11, 16, 0.85);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, var(--accent), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 1px;
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            margin-left: 2rem;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--text-main);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.7rem 1.5rem;
+            border-radius: 8px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px -5px rgba(99, 102, 241, 0.5);
+        }
+
+        /* Section Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 6rem 5% 4rem;
+            background: radial-gradient(circle at 50% 30%, rgba(99, 102, 241, 0.15) 0%, transparent 60%);
+        }
+
+        .badge {
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            background: rgba(56, 189, 248, 0.1);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            color: var(--accent);
+            font-size: 0.85rem;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            line-height: 1.1;
+            max-width: 850px;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(90deg, var(--accent), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 1.15rem;
+            max-width: 600px;
+            margin-bottom: 2.5rem;
+        }
+
+        /* Sections génériques */
+        section {
+            padding: 5rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3.5rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title p {
+            color: var(--text-muted);
+        }
+
+        /* Grille de fonctionnalités */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--bg-card);
+            padding: 2rem;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(99, 102, 241, 0.4);
+        }
+
+        .card-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .card h3 {
+            margin-bottom: 0.8rem;
+            font-size: 1.3rem;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Démo Chat Interactive */
+        .demo-container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: var(--bg-card);
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .chat-header {
+            padding: 1rem 1.5rem;
+            background: rgba(255, 255, 255, 0.03);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+        }
+
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            background: #22c55e;
+            border-radius: 50%;
+            box-shadow: 0 0 8px #22c55e;
+        }
+
+        .chat-box {
+            height: 300px;
+            padding: 1.5rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .msg {
+            padding: 0.8rem 1.2rem;
+            border-radius: 12px;
+            max-width: 80%;
+            font-size: 0.95rem;
+        }
+
+        .msg.bot {
+            background: rgba(99, 102, 241, 0.15);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            align-self: flex-start;
+        }
+
+        .msg.user {
+            background: var(--primary);
+            align-self: flex-end;
+        }
+
+        .chat-input-area {
+            display: flex;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.2);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            gap: 0.8rem;
+        }
+
+        .chat-input-area input {
+            flex: 1;
+            padding: 0.8rem 1rem;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: var(--bg-dark);
+            color: white;
+            outline: none;
+        }
+
+        .chat-input-area input:focus {
+            border-color: var(--primary);
+        }
+
+        /* Pied de page */
+        footer {
+            text-align: center;
+            padding: 3rem 5%;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-top: 4rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">MELIO AI</div>
+        <nav>
+            <a href="#a-propos">À propos</a>
+            <a href="#capacites">Capacités</a>
+            <a href="#demo">Démo</a>
+        </nav>
+        <a href="#demo" class="btn">Essayer Melio</a>
+    </header>
+
+    <section class="hero">
+        <div class="badge">✨ Intelligence Artificielle Intuitive</div>
+        <h1>Découvrez <span>Melio</span>, votre assistant pensé pour l'avenir.</h1>
+        <p>Rapide, créative et conçue pour vous aider à apprendre, créer et résoudre des problèmes complexes en toute simplicité.</p>
+        <a href="#demo" class="btn">Lancer la simulation</a>
+    </section>
+
+    <section id="a-propos">
+        <div class="section-title">
+            <h2>Pourquoi choisir Melio ?</h2>
+            <p>Une approche claire et moderne de l'intelligence artificielle.</p>
+        </div>
+        <div class="features-grid" id="capacites">
+            <div class="card">
+                <div class="card-icon">⚡</div>
+                <h3>Réponses instantanées</h3>
+                <p>Melio analyse vos questions et structure des réponses précises et faciles à comprendre en quelques millisecondes.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🎨</div>
+                <h3>Créativité sans limite</h3>
+                <p>Rédaction, brainstorming d'idées, création de scénarios ou aide à la conception : Melio accompagne tous vos projets.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">💻</div>
+                <h3>Aide au code & logique</h3>
+                <p>Comprenez des algorithmes, corrigez vos scripts ou apprenez de nouveaux langages de programmation étape par étape.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="demo">
+        <div class="section-title">
+            <h2>Testez Melio en direct</h2>
+            <p>Posez une question ci-dessous (simulation locale).</p>
+        </div>
+        <div class="demo-container">
+            <div class="chat-header">
+                <div class="status-dot"></div>
+                Melio — En ligne
+            </div>
+            <div class="chat-box" id="chatBox">
+                <div class="msg bot">Bonjour ! Je suis Melio. Comment puis-je vous aider aujourd'hui ?</div>
+            </div>
+            <form class="chat-input-area" id="chatForm">
+                <input type="text" id="userInput" placeholder="Écrivez un message (ex: Qui es-tu ?)..." autocomplete="off">
+                <button type="submit" class="btn">Envoyer</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 Melio AI — Conçu comme page de présentation interactive.</p>
+    </footer>
+
+    <script>
+        const chatForm = document.getElementById('chatForm');
+        const userInput = document.getElementById('userInput');
+        const chatBox = document.getElementById('chatBox');
+
+        function addMessage(text, sender) {
+            const div = document.createElement('div');
+            div.classList.add('msg', sender);
+            div.textContent = text;
+            chatBox.appendChild(div);
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        function getBotReply(message) {
+            const msg = message.toLowerCase();
+            if (msg.includes('bonjour') || msg.includes('salut')) {
+                return "Salut ! Ravi de discuter avec toi. Que veux-tu savoir sur Melio ?";
+            } else if (msg.includes('qui es-tu') || msg.includes('melio')) {
+                return "Je suis Melio, un concept d'assistant intelligent conçu pour t'aider dans tes recherches, ta créativité et ton apprentissage.";
+            } else if (msg.includes('code') || msg.includes('site')) {
+                return "Je peux t'aider à comprendre le HTML, le CSS, le JavaScript et bien d'autres langages !";
+            } else {
+                return "C'est une excellente question ! Dans une version connectée à un serveur IA complet, Melio pourrait te donner une analyse détaillée sur ce sujet.";
+            }
+        }
+
+        chatForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const text = userInput.value.trim();
+            if (!text) return;
+
+            addMessage(text, 'user');
+            userInput.value = '';
+
+            setTimeout(() => {
+                addMessage(getBotReply(text), 'bot');
+            }, 500);
+        });
+    </script>
+</body>
+</html>
